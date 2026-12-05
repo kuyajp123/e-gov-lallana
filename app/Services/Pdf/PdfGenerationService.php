@@ -11,6 +11,7 @@ use App\Models\ResidentProfile;
 use App\Models\User;
 use App\Services\Files\FileUploadService;
 use App\Services\QrCode\QrCodeService;
+use App\Services\System\BarangayProfileDataService;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -21,7 +22,8 @@ class PdfGenerationService
 {
     public function __construct(
         protected QrCodeService $qrCodeService,
-        protected FileUploadService $fileUploadService
+        protected FileUploadService $fileUploadService,
+        protected BarangayProfileDataService $barangayProfileDataService
     ) {
         @ini_set('memory_limit', '512M');
     }
@@ -731,26 +733,12 @@ class PdfGenerationService
     }
 
     /**
-     * Default roster of Barangay Lallana officials.
+     * Default roster of Barangay Lallana officials loaded from resources/data/barangay-profile.json.
      *
      * @return array<string, mixed>
      */
     protected function getDefaultOfficials(): array
     {
-        return [
-            'punong_barangay' => 'HON. CECILIA M. DECILLO',
-            'kagawads' => [
-                'Hon. Edrian C. Leachon (Committee & Commission / I Kagawad)',
-                'Hon. Sammy C. Leachon (Committee & Peace / II Kagawad)',
-                'Hon. Edgar M. Martinez (Women & Family / III Kagawad)',
-                'Hon. Teresita M. Siapco (Health / IV Kagawad)',
-                'Hon. Celedonio B. Leachon (Pagawain / V Kagawad)',
-                'Hon. Francis Dennis A. Camerino (Environment & Disaster / VI Kagawad)',
-                'Hon. Larry V. Adelante (Waste & Means / VII Kagawad)',
-            ],
-            'sk_chairperson' => 'Hon. Larah Draize E. Amparo (Sanggunian Kabataan)',
-            'secretary' => 'Barangay Secretary',
-            'treasurer' => 'Barangay Treasurer',
-        ];
+        return $this->barangayProfileDataService->getPdfOfficials();
     }
 }

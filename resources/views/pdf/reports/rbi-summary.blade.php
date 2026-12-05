@@ -219,13 +219,13 @@
             <td>
                 Prepared by:
                 <div class="sig-line"></div>
-                <strong>{{ $officials['secretary'] ?? 'ANA PATRICIA DIAZ' }}</strong><br>
+                <strong>{{ $officials['secretary'] ?? 'MARVIN B. PANGANIBAN' }}</strong><br>
                 <span style="color: #64748b; font-size: 7.5pt;">Barangay Secretary</span>
             </td>
             <td>
                 Attested & Approved by:
                 <div class="sig-line"></div>
-                <strong>{{ $officials['punong_barangay'] ?? 'HON. CRISANTO V. LALLANA' }}</strong><br>
+                <strong>{{ $officials['punong_barangay'] ?? 'HON. CECILIA M. DECILLO' }}</strong><br>
                 <span style="color: #64748b; font-size: 7.5pt;">Punong Barangay</span>
             </td>
         </tr>

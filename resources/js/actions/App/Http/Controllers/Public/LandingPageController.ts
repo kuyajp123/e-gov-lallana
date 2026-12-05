@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Public\LandingPageController::__invoke
- * @see app/Http/Controllers/Public/LandingPageController.php:16
+ * @see app/Http/Controllers/Public/LandingPageController.php:17
  * @route '/'
  */
 const LandingPageController = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ LandingPageController.definition = {
 
 /**
 * @see \App\Http\Controllers\Public\LandingPageController::__invoke
- * @see app/Http/Controllers/Public/LandingPageController.php:16
+ * @see app/Http/Controllers/Public/LandingPageController.php:17
  * @route '/'
  */
 LandingPageController.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ LandingPageController.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Public\LandingPageController::__invoke
- * @see app/Http/Controllers/Public/LandingPageController.php:16
+ * @see app/Http/Controllers/Public/LandingPageController.php:17
  * @route '/'
  */
 LandingPageController.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ LandingPageController.get = (options?: RouteQueryOptions): RouteDefinition<'get'
 })
 /**
 * @see \App\Http\Controllers\Public\LandingPageController::__invoke
- * @see app/Http/Controllers/Public/LandingPageController.php:16
+ * @see app/Http/Controllers/Public/LandingPageController.php:17
  * @route '/'
  */
 LandingPageController.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ LandingPageController.head = (options?: RouteQueryOptions): RouteDefinition<'hea
 
     /**
 * @see \App\Http\Controllers\Public\LandingPageController::__invoke
- * @see app/Http/Controllers/Public/LandingPageController.php:16
+ * @see app/Http/Controllers/Public/LandingPageController.php:17
  * @route '/'
  */
     const LandingPageControllerForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ LandingPageController.head = (options?: RouteQueryOptions): RouteDefinition<'hea
 
             /**
 * @see \App\Http\Controllers\Public\LandingPageController::__invoke
- * @see app/Http/Controllers/Public/LandingPageController.php:16
+ * @see app/Http/Controllers/Public/LandingPageController.php:17
  * @route '/'
  */
         LandingPageControllerForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ LandingPageController.head = (options?: RouteQueryOptions): RouteDefinition<'hea
         })
             /**
 * @see \App\Http\Controllers\Public\LandingPageController::__invoke
- * @see app/Http/Controllers/Public/LandingPageController.php:16
+ * @see app/Http/Controllers/Public/LandingPageController.php:17
  * @route '/'
  */
         LandingPageControllerForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
