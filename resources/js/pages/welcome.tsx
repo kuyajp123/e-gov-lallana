@@ -1,3 +1,18 @@
+import { TermsAndPrivacyModal } from '@/features/auth/components/terms-and-privacy-modal';
+import { AnnouncementCard } from '@/shared/components/announcement-card';
+import { TurnstileWidget } from '@/shared/components/turnstile-widget';
+import { Button } from '@/shared/components/ui/button';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+} from '@/shared/components/ui/dialog';
+import { Input } from '@/shared/components/ui/input';
+import { Label } from '@/shared/components/ui/label';
+import { Textarea } from '@/shared/components/ui/textarea';
+import type { Auth } from '@/shared/types/auth';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import {
     Apple,
@@ -37,20 +52,6 @@ import {
     ZoomIn,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AnnouncementCard } from '@/shared/components/announcement-card';
-import { TurnstileWidget } from '@/shared/components/turnstile-widget';
-import { Button } from '@/shared/components/ui/button';
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogHeader,
-    DialogTitle,
-} from '@/shared/components/ui/dialog';
-import { Input } from '@/shared/components/ui/input';
-import { Label } from '@/shared/components/ui/label';
-import { Textarea } from '@/shared/components/ui/textarea';
-import type { Auth } from '@/shared/types/auth';
 
 interface ServiceItem {
     id: number;
@@ -352,6 +353,10 @@ export default function Welcome({
     const [activeSheetIndex, setActiveSheetIndex] = useState(0);
     const [isAutoPlayPaused, setIsAutoPlayPaused] = useState(false);
     const [touchStartX, setTouchStartX] = useState<number | null>(null);
+    const [termsModalOpen, setTermsModalOpen] = useState(false);
+    const [termsInitialSection, setTermsInitialSection] = useState<
+        string | null
+    >(null);
 
     const displayedAnnouncements = useMemo(() => {
         return (announcements || []).slice(0, 3);
@@ -2557,26 +2562,29 @@ export default function Welcome({
                             Martires City, Cavite. All rights reserved.
                         </p>
                         <div className="flex items-center gap-4">
-                            <a
-                                href="#"
-                                className="transition-colors hover:text-white"
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setTermsInitialSection(
+                                        'data-privacy-and-protection',
+                                    );
+                                    setTermsModalOpen(true);
+                                }}
+                                className="cursor-pointer transition-colors hover:text-white"
                             >
                                 Privacy Policy
-                            </a>
+                            </button>
                             <span>•</span>
-                            <a
-                                href="#"
-                                className="transition-colors hover:text-white"
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setTermsInitialSection(null);
+                                    setTermsModalOpen(true);
+                                }}
+                                className="cursor-pointer transition-colors hover:text-white"
                             >
-                                Terms of Service
-                            </a>
-                            <span>•</span>
-                            <a
-                                href="#"
-                                className="transition-colors hover:text-white"
-                            >
-                                Accessibility
-                            </a>
+                                Terms and Conditions
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -2639,6 +2647,14 @@ export default function Welcome({
                     </div>
                 </DialogContent>
             </Dialog>
+
+            {/* Terms and Conditions & Privacy Policy Modal */}
+            <TermsAndPrivacyModal
+                open={termsModalOpen}
+                onOpenChange={setTermsModalOpen}
+                readOnly
+                initialSectionId={termsInitialSection}
+            />
         </div>
     );
 }
