@@ -1,0 +1,160 @@
+{
+    "term": "2023-2025",
+    "demographics": {
+        "total_population": 5277
+    },
+    "officials": {
+        "punong_barangay": {
+            "name": "Cecilia M. Decillo",
+            "title": "Hon. Cecilia M. Decillo",
+            "position": "Punong Barangay"
+        },
+        "kagawads": [
+            {
+                "name": "Edrian C. Leachon",
+                "title": "Hon. Edrian C. Leachon",
+                "position": "Barangay Kagawad",
+                "committee": "Committee & Commission (I Kagawad)"
+            },
+            {
+                "name": "Sammy C. Leachon",
+                "title": "Hon. Sammy C. Leachon",
+                "position": "Barangay Kagawad",
+                "committee": "Committee & Peace (II Kagawad)"
+            },
+            {
+                "name": "Edgar M. Martinez",
+                "title": "Hon. Edgar M. Martinez",
+                "position": "Barangay Kagawad",
+                "committee": "Women & Family (III Kagawad)"
+            },
+            {
+                "name": "Teresita M. Siapco",
+                "title": "Hon. Teresita M. Siapco",
+                "position": "Barangay Kagawad",
+                "committee": "Health (IV Kagawad)"
+            },
+            {
+                "name": "Celedonio B. Leachon Jr.",
+                "title": "Hon. Celedonio B. Leachon Jr.",
+                "position": "Barangay Kagawad",
+                "committee": "Pagawain (V Kagawad)"
+            },
+            {
+                "name": "Francis Dennis A. Camerino",
+                "title": "Hon. Francis Dennis A. Camerino",
+                "position": "Barangay Kagawad",
+                "committee": "Environment & Disaster (VI Kagawad)"
+            },
+            {
+                "name": "Larry V. Adelante",
+                "title": "Hon. Larry V. Adelante",
+                "position": "Barangay Kagawad",
+                "committee": "Waste & Means (VII Kagawad)"
+            }
+        ],
+        "secretary": {
+            "name": "Marvin B. Panganiban",
+            "title": "Brgy. Sec. Marvin B. Panganiban",
+            "position": "Barangay Secretary"
+        },
+        "treasurer": {
+            "name": "Gina A. Gonzales",
+            "title": "Brgy. Treas. Gina A. Gonzales",
+            "position": "Barangay Treasurer"
+        },
+        "sk_chairperson": {
+            "name": "Larah Draize E. Amparo",
+            "title": "Hon. Larah Draize E. Amparo",
+            "position": "SK Chairperson"
+        },
+        "sk_kagawads": [
+            {
+                "name": "Mary Gold T. Duhaylungsod",
+                "position": "SK Kagawad"
+            },
+            {
+                "name": "Rey John L. Leachon",
+                "position": "SK Kagawad"
+            },
+            {
+                "name": "John Pearl D. Animo",
+                "position": "SK Kagawad"
+            },
+            {
+                "name": "Ma. Richelle B. Morta",
+                "position": "SK Kagawad"
+            },
+            {
+                "name": "Lance Maverick L. Ersando",
+                "position": "SK Kagawad"
+            },
+            {
+                "name": "Jundelle E. Labrador",
+                "position": "SK Kagawad"
+            },
+            {
+                "name": "Sandara D. Cinco",
+                "position": "SK Kagawad"
+            }
+        ],
+        "sk_secretary": {
+            "name": "Jan Limuel Huet",
+            "position": "SK Secretary"
+        },
+        "sk_treasurer": {
+            "name": "Mark Justine Baning",
+            "position": "SK Treasurer"
+        }
+    },
+    "appointed_workers": [
+        {
+            "key": "lupon_member",
+            "label": "Lupon Member",
+            "description": "Lupong Tagapamayapa",
+            "count": 10
+        },
+        {
+            "key": "barangay_tanod",
+            "label": "Barangay Tanod",
+            "description": "Peace & Order",
+            "count": 8
+        },
+        {
+            "key": "barangay_health_worker",
+            "label": "Barangay Health Worker",
+            "description": "Community Health",
+            "count": 4
+        },
+        {
+            "key": "barangay_nutrition_scholar",
+            "label": "Barangay Nutrition Scholar",
+            "description": "Nutrition & Wellness",
+            "count": 3
+        },
+        {
+            "key": "day_care_worker",
+            "label": "Day Care Worker",
+            "description": "Early Childhood Care",
+            "count": 2
+        },
+        {
+            "key": "vaw_desk_officer",
+            "label": "VAW Desk Officer",
+            "description": "Women & Children Protection",
+            "count": 1
+        },
+        {
+            "key": "badac_cluster_leaders",
+            "label": "BADAC Cluster Leaders",
+            "description": "Anti-Drug Abuse Council",
+            "count": 50
+        },
+        {
+            "key": "admin_aide_1",
+            "label": "Admin Aide I",
+            "description": "Administrative Support",
+            "count": 1
+        }
+    ]
+}

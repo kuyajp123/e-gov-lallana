@@ -1,0 +1,203 @@
+{
+    "title": "Terms and Conditions & Privacy Policy",
+    "authority": "Republic of the Philippines • Trece Martires City",
+    "subtitle": "Barangay Lallana E-Government Portal Citizen Agreement",
+    "last_updated": "December 2026",
+    "preamble": {
+        "heading": "Barangay Government of Lallana, Trece Martires City, Cavite",
+        "body": "These Terms and Conditions and Privacy Policy govern resident registration, household verification, and online document request services provided through the Barangay Lallana E-Government Portal. Please read each section carefully before using the system."
+    },
+    "sections": [
+        {
+            "number": 1,
+            "id": "acceptance-of-terms",
+            "title": "Acceptance of Terms",
+            "paragraphs": [
+                "By registering an account, submitting a household or document request, or otherwise accessing the Barangay Lallana E-Government Portal, you acknowledge that you have read, understood, and agreed to be bound by these Terms and Conditions and Privacy Policy.",
+                "This portal operates pursuant to the Local Government Code of 1991 (Republic Act No. 7160), the Data Privacy Act of 2012 (Republic Act No. 10173), and the Ease of Doing Business and Efficient Government Service Delivery Act of 2018 (Republic Act No. 11032). If you do not agree with any part of these terms, please refrain from creating an account or using online portal services and transact in person at the Barangay Hall."
+            ]
+        },
+        {
+            "number": 2,
+            "id": "eligibility-and-account-registration",
+            "title": "Eligibility and Account Registration",
+            "paragraphs": [
+                "Portal registration is intended for bona fide residents, household heads, and household members residing within Barangay Lallana, Trece Martires City, Cavite."
+            ],
+            "bullets": [
+                {
+                    "label": "Accurate Registration Details",
+                    "text": "You certify that all personal, demographic, residency, and special sector information (such as Voter, Senior Citizen, PWD, Solo Parent, OFW, Indigenous Peoples, or Out-of-School status) submitted to your profile is true, complete, and up to date."
+                },
+                {
+                    "label": "Single Account Policy",
+                    "text": "Each resident may maintain only one registered account. Duplicate profiles, fictitious accounts, or registering on behalf of another person without lawful authority is prohibited."
+                },
+                {
+                    "label": "Email, OTP & Identity Verification",
+                    "text": "Account activation and household registration require email verification, mobile SMS OTP confirmation where applicable, and submission of a valid government-issued ID for verification by Barangay Administrators."
+                },
+                {
+                    "label": "Household Verification Requirement",
+                    "text": "Residents must belong to a verified household in the system before submitting online document requests."
+                }
+            ]
+        },
+        {
+            "number": 3,
+            "id": "account-security-and-responsibility",
+            "title": "Account Security and Responsibility",
+            "paragraphs": [
+                "You are solely responsible for safeguarding your registered email address, password, and any SMS one-time verification codes (OTP) sent to your mobile number. All activities performed under your account are presumed to be authorized by you."
+            ],
+            "bullets": [
+                {
+                    "label": "Credential Confidentiality",
+                    "text": "Do not share your password or OTP codes with anyone. Barangay Lallana personnel will never ask for your account password."
+                },
+                {
+                    "label": "Unauthorized Access Reporting",
+                    "text": "If you suspect unauthorized access to your account, immediately update your password through Account Settings or report the incident to the Barangay Hall Administration."
+                }
+            ]
+        },
+        {
+            "number": 4,
+            "id": "proper-use-of-the-system",
+            "title": "Proper Use of the System",
+            "paragraphs": [
+                "The portal shall be used exclusively for legitimate barangay civic transactions, including maintaining your resident profile, managing household membership, requesting official barangay documents, tracking request status, viewing official announcements, and submitting legitimate public inquiries."
+            ],
+            "bullets": [
+                {
+                    "label": "Prohibited Conduct",
+                    "text": "You agree not to submit falsified records or tampered IDs, impersonate another resident, flood or spam inquiry/request forms, bypass bot protection or security controls, or attempt unauthorized access to administrative modules or other residents' records."
+                },
+                {
+                    "label": "Document Integrity",
+                    "text": "Official documents generated through this system include verifiable QR codes. Any unauthorized alteration, forgery, or fraudulent reproduction of issued documents is strictly prohibited."
+                }
+            ],
+            "warning": {
+                "label": "Legal Notice on Falsification",
+                "text": "Submitting falsified documents, making false declarations, or impersonating another resident may constitute an offense punishable under Articles 171 and 172 (Falsification of Public Documents) of the Revised Penal Code of the Philippines."
+            }
+        },
+        {
+            "number": 5,
+            "id": "data-privacy-and-protection",
+            "title": "Data Privacy and Protection",
+            "paragraphs": [
+                "The Barangay Government of Lallana acts as the Personal Information Controller (PIC) under Republic Act No. 10173 (Data Privacy Act of 2012) and applies appropriate technical, organizational, and administrative safeguards to protect personal records and uploaded identification files."
+            ],
+            "callout": {
+                "heading": "Purposes of Data Processing",
+                "items": [
+                    "Maintaining the official Registry of Barangay Inhabitants (RBI Forms A, B, and C) and verified household records;",
+                    "Reviewing, verifying, and issuing official barangay documents (such as Barangay Clearance, Certificate of Indigency, Certificate of Residency, and other active document types);",
+                    "Generating anonymized barangay-level demographic summaries and sectoral counts (such as Senior Citizens, PWDs, Solo Parents, OFWs, IPs, and Out-of-School youth/children);",
+                    "Delivering request updates and official barangay notices via in-app notifications, email, or SMS based on your notification preferences."
+                ]
+            },
+            "rights": {
+                "intro": "Under Republic Act No. 10173, you hold the following data subject rights:",
+                "items": [
+                    {
+                        "title": "Right to be Informed",
+                        "description": "Know why and how your personal information is collected and processed."
+                    },
+                    {
+                        "title": "Right of Access",
+                        "description": "View or request access to your personal records maintained by the Barangay."
+                    },
+                    {
+                        "title": "Right to Rectification",
+                        "description": "Update or request correction of inaccurate or outdated profile and household details."
+                    },
+                    {
+                        "title": "Right to Lodge a Complaint",
+                        "description": "Raise privacy concerns with Barangay Lallana or file a complaint with the National Privacy Commission (NPC)."
+                    }
+                ]
+            }
+        },
+        {
+            "number": 6,
+            "id": "transaction-and-request",
+            "title": "Transaction and Request",
+            "paragraphs": [
+                "Submitting a household registration or document request through this portal does not guarantee automatic or immediate approval. All requests are subject to review, identity and residency verification, and formal approval by authorized Barangay Administrators."
+            ],
+            "bullets": [
+                {
+                    "label": "Review & Approval Workflow",
+                    "text": "Every submitted document request starts as Pending Review and progresses through Processing, Ready for Pickup, and Completed only after verification. A request may also be placed On Hold, Returned for Correction (allowing you to update details or attachments and resubmit), or Rejected if requirements are incomplete or eligibility criteria are not met."
+                },
+                {
+                    "label": "Cancellations",
+                    "text": "Residents may cancel eligible pending requests through their portal dashboard prior to final completion."
+                },
+                {
+                    "label": "Fees & Physical Pickup",
+                    "text": "Applicable document fees (where not waived or free) are settled in person at the Barangay Lallana Hall. Approved documents marked Ready for Pickup must be claimed physically at the Barangay Hall during official operating hours, and their authenticity may be verified via their printed QR code."
+                }
+            ]
+        },
+        {
+            "number": 7,
+            "id": "system-availability-by-updates",
+            "title": "System Availability by Updates",
+            "paragraphs": [
+                "Barangay Lallana strives to keep the portal accessible, but uninterrupted availability is not guaranteed. The system may undergo scheduled maintenance, security patches, database updates, or feature improvements that can temporarily limit or pause access.",
+                "During maintenance or unexpected downtime, residents with urgent barangay document needs may transact directly at the Barangay Lallana Hall during official office hours."
+            ]
+        },
+        {
+            "number": 8,
+            "id": "intellectual-property",
+            "title": "Intellectual Property",
+            "paragraphs": [
+                "All portal software, interface designs, official Barangay Lallana seals and emblems, document templates, citizen's charter materials, evacuation maps, and official announcements published on this portal are the property of the Barangay Government of Lallana and its authorized developers.",
+                "No part of the portal's branding, official seal, or document layouts may be copied, modified, redistributed, or used for unauthorized commercial or misleading purposes without prior written consent from the Barangay Administration."
+            ]
+        },
+        {
+            "number": 9,
+            "id": "limitation-of-liability",
+            "title": "Limitation of Liability",
+            "paragraphs": [
+                "To the extent permitted by Philippine law, the Barangay Government of Lallana shall not be held liable for any direct or indirect inconvenience, processing delay, or failed delivery of email or SMS notifications resulting from:"
+            ],
+            "bullets": [
+                {
+                    "label": "User-Provided Errors",
+                    "text": "Inaccurate, incomplete, or outdated personal, household, or supporting information submitted by the user."
+                },
+                {
+                    "label": "Connectivity & Third-Party Outages",
+                    "text": "Interruptions in user internet access, mobile telecommunications/SMS carriers, email providers, or external hosting infrastructure."
+                },
+                {
+                    "label": "Force Majeure",
+                    "text": "Natural disasters, power outages, public emergencies, or other circumstances beyond the reasonable control of the Barangay Administration."
+                }
+            ]
+        },
+        {
+            "number": 10,
+            "id": "termination-of-access",
+            "title": "Termination of Access",
+            "paragraphs": [
+                "Barangay Administrators reserve the right to restrict household privileges, archive inactive or invalid household records, reject submissions, or permanently delete and terminate resident accounts without prior notice if a user violates these Terms and Conditions, submits fraudulent information, or misuses the portal.",
+                "Residents may also delete their own account through Account Settings (subject to household succession rules if they are the designated head of a multi-member household). Permanent account deletion removes associated profile data and uploaded files from the system in accordance with applicable data retention and public record rules."
+            ]
+        }
+    ],
+    "contact": {
+        "heading": "Office of the Barangay Council & Administration",
+        "address": "Barangay Lallana Hall, Trece Martires City, Cavite 4109",
+        "email": "contact@barangaylallana.gov.ph",
+        "phone": "0956-811-8583",
+        "hours": "Monday to Friday, 8:00 AM – 5:00 PM"
+    }
+}

@@ -1,6 +1,23 @@
+import { TermsAndPrivacyModal } from '@/features/auth/components/terms-and-privacy-modal';
+import { AnnouncementCard } from '@/shared/components/announcement-card';
+import { TurnstileWidget } from '@/shared/components/turnstile-widget';
+import { Button } from '@/shared/components/ui/button';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+} from '@/shared/components/ui/dialog';
+import { Input } from '@/shared/components/ui/input';
+import { Label } from '@/shared/components/ui/label';
+import { Textarea } from '@/shared/components/ui/textarea';
+import type { Auth } from '@/shared/types/auth';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import {
+    Apple,
     ArrowRight,
+    Baby,
     Building2,
     Calendar,
     Check,
@@ -22,7 +39,9 @@ import {
     Menu,
     Phone,
     QrCode,
+    Scale,
     Send,
+    Settings,
     Shield,
     ShieldAlert,
     ShieldCheck,
@@ -33,20 +52,6 @@ import {
     ZoomIn,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AnnouncementCard } from '@/shared/components/announcement-card';
-import { TurnstileWidget } from '@/shared/components/turnstile-widget';
-import { Button } from '@/shared/components/ui/button';
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogHeader,
-    DialogTitle,
-} from '@/shared/components/ui/dialog';
-import { Input } from '@/shared/components/ui/input';
-import { Label } from '@/shared/components/ui/label';
-import { Textarea } from '@/shared/components/ui/textarea';
-import type { Auth } from '@/shared/types/auth';
 
 interface ServiceItem {
     id: number;
@@ -69,6 +74,33 @@ interface AnnouncementItem {
     banner_url?: string | null;
 }
 
+interface OfficialPerson {
+    name: string;
+    title: string;
+    position: string;
+}
+
+interface AppointedWorkerItem {
+    key: string;
+    label: string;
+    description: string;
+    count: number;
+}
+
+interface BarangayProfileData {
+    term: string;
+    punong_barangay: OfficialPerson;
+    barangay_officials: OfficialPerson[];
+    sk_officials: OfficialPerson[];
+    appointed_workers: AppointedWorkerItem[];
+    counts: {
+        barangay_officials: number;
+        sk_officials: number;
+        appointed_workers: number;
+        total_personnel: number;
+    };
+}
+
 interface LandingProps {
     t: {
         hero: Record<string, string>;
@@ -88,15 +120,14 @@ interface LandingProps {
         total_households: number;
         total_officials: number;
         total_population?: number;
-        actual_population?: number;
         personnel_breakdown?: {
-            officials: number;
-            sk: number;
-            office: number;
-            tanod: number;
-            utility: number;
+            barangay_officials: number;
+            sk_officials: number;
+            appointed_workers: number;
+            total_personnel: number;
         };
     };
+    barangay_profile: BarangayProfileData;
     services: ServiceItem[];
     announcements: AnnouncementItem[];
     announcement_counts?: {
@@ -114,6 +145,20 @@ interface HotlineAgencyItem {
     icon: React.ComponentType<{ className?: string }>;
     numbers: string[];
 }
+
+const workerRoleIconMap: Record<
+    string,
+    React.ComponentType<{ className?: string }>
+> = {
+    badac_cluster_leaders: ShieldCheck,
+    lupon_member: Scale,
+    barangay_tanod: Shield,
+    barangay_health_worker: HeartPulse,
+    barangay_nutrition_scholar: Apple,
+    day_care_worker: Baby,
+    vaw_desk_officer: UserCheck,
+    admin_aide_1: Settings,
+};
 
 const emergencyResponseHotlines: HotlineAgencyItem[] = [
     {
@@ -291,6 +336,7 @@ export default function Welcome({
     t,
     locale,
     statistics,
+    barangay_profile,
     services,
     announcements,
 }: LandingProps) {
@@ -307,6 +353,10 @@ export default function Welcome({
     const [activeSheetIndex, setActiveSheetIndex] = useState(0);
     const [isAutoPlayPaused, setIsAutoPlayPaused] = useState(false);
     const [touchStartX, setTouchStartX] = useState<number | null>(null);
+    const [termsModalOpen, setTermsModalOpen] = useState(false);
+    const [termsInitialSection, setTermsInitialSection] = useState<
+        string | null
+    >(null);
 
     const displayedAnnouncements = useMemo(() => {
         return (announcements || []).slice(0, 3);
@@ -1039,10 +1089,10 @@ export default function Welcome({
                         <div className="rounded-none border border-border bg-card p-6 shadow-none sm:p-8">
                             <div className="space-y-3 text-left">
                                 <span className="block text-xs font-bold tracking-widest text-violet-700 uppercase">
-                                    PUNONG BRGY
+                                    {barangay_profile.punong_barangay.position}
                                 </span>
                                 <h3 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-                                    Cecilia M. Decillo
+                                    {barangay_profile.punong_barangay.name}
                                 </h3>
 
                                 <blockquote className="rounded-none border-l-2 border-violet-600 bg-violet-50/50 p-4 text-sm leading-relaxed text-foreground italic">
@@ -1055,61 +1105,57 @@ export default function Welcome({
                         </div>
                     </div>
 
-                    {/* Barangay Officials Roster - Minimalist Solid Sharp Cards, Name and Position Only, No Icons, No Images */}
+                    {/* Barangay Officials Roster - Loaded from resources/data/barangay-profile.json */}
                     <div className="mx-auto mt-8 max-w-5xl">
                         <h4 className="mb-4 text-center text-xs font-bold tracking-widest text-muted-foreground uppercase">
-                            Barangay Officials
+                            {t.leadership?.officials_title ||
+                                'Barangay Officials'}{' '}
+                            ({barangay_profile.term})
                         </h4>
 
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                            {[
-                                {
-                                    position:
-                                        'COMMITTEE & COMMISSION (I KAGAWAD)',
-                                    name: 'Edrian C. Leachon',
-                                },
-                                {
-                                    position: 'COMMITTEE & PEACE (II KAGAWAD)',
-                                    name: 'Sammy C. Leachon',
-                                },
-                                {
-                                    position: 'WOMEN & FAMILY (III KAGAWAD)',
-                                    name: 'Edgar M. Martinez',
-                                },
-                                {
-                                    position: 'HEALTH (IV KAGAWAD)',
-                                    name: 'Teresita M. Siapco',
-                                },
-                                {
-                                    position: 'PAGAWAIN (V KAGAWAD)',
-                                    name: 'Celedonio B. Leachon',
-                                },
-                                {
-                                    position:
-                                        'ENVIRONMENT & DISASTER (VI KAGAWAD)',
-                                    name: 'Francis Dennis A. Camerino',
-                                },
-                                {
-                                    position: 'WASTE & MEANS (VII KAGAWAD)',
-                                    name: 'Larry V. Adelante',
-                                },
-                                {
-                                    position: 'SANGGUNIAN KABATAAN (SK)',
-                                    name: 'Larah Draize E. Amparo',
-                                },
-                            ].map((official, idx) => (
-                                <div
-                                    key={idx}
-                                    className="flex flex-col justify-between rounded-none border border-border bg-card p-4 shadow-none transition-colors hover:border-violet-600"
-                                >
-                                    <span className="block text-[10px] font-bold tracking-wider text-violet-700 uppercase">
-                                        {official.position}
-                                    </span>
-                                    <h5 className="mt-2 text-sm font-bold text-foreground">
-                                        {official.name}
-                                    </h5>
-                                </div>
-                            ))}
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                            {barangay_profile.barangay_officials.map(
+                                (official, idx) => (
+                                    <div
+                                        key={`${official.name}-${idx}`}
+                                        className="flex flex-col justify-between rounded-none border border-border bg-card p-4 shadow-none transition-colors hover:border-violet-600"
+                                    >
+                                        <span className="block text-[10px] font-bold tracking-wider text-violet-700 uppercase">
+                                            {official.position}
+                                        </span>
+                                        <h5 className="mt-2 text-sm font-bold text-foreground">
+                                            {official.name}
+                                        </h5>
+                                    </div>
+                                ),
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Sangguniang Kabataan (SK) Officials Roster */}
+                    <div className="mx-auto mt-10 max-w-5xl">
+                        <h4 className="mb-4 text-center text-xs font-bold tracking-widest text-muted-foreground uppercase">
+                            {t.leadership?.sk_officials_title ||
+                                'Sangguniang Kabataan (SK) Officials'}{' '}
+                            ({barangay_profile.term})
+                        </h4>
+
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+                            {barangay_profile.sk_officials.map(
+                                (official, idx) => (
+                                    <div
+                                        key={`${official.name}-${idx}`}
+                                        className="flex flex-col justify-between rounded-none border border-border bg-card p-4 shadow-none transition-colors hover:border-violet-600"
+                                    >
+                                        <span className="block text-[10px] font-bold tracking-wider text-violet-700 uppercase">
+                                            {official.position}
+                                        </span>
+                                        <h5 className="mt-2 text-sm font-bold text-foreground">
+                                            {official.name}
+                                        </h5>
+                                    </div>
+                                ),
+                            )}
                         </div>
                     </div>
                 </div>
@@ -1171,168 +1217,267 @@ export default function Welcome({
             </section>
 
             {/* Section 5: Official Statistics Registry */}
-            <section id="statistics" className="bg-background py-20">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div className="mx-auto max-w-3xl text-center">
-                        <span className="text-xs font-bold tracking-wider text-violet-700 uppercase">
-                            Transparency Registry
-                        </span>
-                        <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-foreground md:text-4xl">
+            <section
+                id="statistics"
+                className="relative isolate overflow-hidden bg-slate-50/80 py-20 dark:bg-background"
+            >
+                {/* Top-Right Architectural Hall Backdrop (Hero/Footer-style Directional Blending) */}
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[340px] overflow-hidden select-none sm:h-[380px]"
+                >
+                    <div
+                        className="absolute top-0 right-0 h-full w-full sm:w-[75%] md:w-[62%] lg:w-[52%]"
+                        style={{
+                            maskImage:
+                                'linear-gradient(to left, black 35%, rgba(0, 0, 0, 0.6) 68%, transparent 98%), linear-gradient(to bottom, black 50%, transparent 100%)',
+                            WebkitMaskImage:
+                                'linear-gradient(to left, black 35%, rgba(0, 0, 0, 0.6) 68%, transparent 98%), linear-gradient(to bottom, black 50%, transparent 100%)',
+                            maskComposite: 'intersect',
+                            WebkitMaskComposite: 'source-in',
+                        }}
+                    >
+                        <img
+                            src="/images/hall.webp"
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-cover object-[70%_22%] opacity-50 saturate-95 dark:opacity-30"
+                        />
+                    </div>
+                    {/* Directional scrims for crisp contrast on left and smooth transition into the section */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-slate-50 via-slate-50/85 via-42% to-transparent dark:from-background dark:via-background/85" />
+                    <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-50 via-slate-50/75 to-transparent dark:from-background dark:via-background/75" />
+                </div>
+
+                <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                    {/* Header: Official Seal + Section Heading */}
+                    <div className="flex items-center gap-4">
+                        <img
+                            src="/lallana-icon.png"
+                            alt="Barangay Lallana Seal"
+                            className="size-12 shrink-0 object-contain sm:size-14"
+                        />
+                        <div className="h-10 w-px bg-border/80" />
+                        <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
                             {t.statistics?.title || 'Community by the Numbers'}
                         </h2>
-                        <p className="mt-3 text-base text-muted-foreground">
-                            {t.statistics?.subtitle ||
-                                'Real-time aggregate data from the Barangay Lallana E-Government Registry.'}
-                        </p>
                     </div>
 
-                    {/* Primary Aggregate Statistics */}
-                    <div className="mx-auto mt-12 grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-3">
-                        <div className="space-y-2 rounded-none border border-border bg-card p-6 text-center shadow-none">
-                            <Users className="mx-auto size-6 text-violet-600" />
-                            <span className="block font-mono text-3xl font-extrabold tracking-tight text-foreground tabular-nums">
-                                {(
-                                    statistics.total_population ?? 5253
-                                ).toLocaleString()}
-                            </span>
-                            <span className="block text-xs font-semibold text-foreground">
-                                {t.statistics?.total_population ||
-                                    'Total Population'}
-                            </span>
-                            <span className="block text-[11px] text-muted-foreground">
+                    {/* 1. Primary Aggregate Statistics (3 Top Metrics) */}
+                    <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+                        <div className="flex items-center justify-between gap-4 rounded-2xl bg-card/95 px-5 py-5 shadow-[0_2px_14px_-3px_rgba(15,23,42,0.07)] backdrop-blur-[2px] dark:bg-card/90 dark:shadow-none dark:ring-1 dark:ring-border/60">
+                            <div className="flex items-center gap-4">
+                                <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-violet-100/90 text-violet-600 dark:bg-violet-950/60 dark:text-violet-400">
+                                    <Users className="size-5" />
+                                </div>
+                                <div>
+                                    <span className="block text-3xl leading-none font-extrabold tracking-tight text-foreground tabular-nums">
+                                        {(
+                                            statistics.total_population ?? 0
+                                        ).toLocaleString()}
+                                    </span>
+                                    <span className="mt-1.5 block text-xs font-medium text-muted-foreground">
+                                        {t.statistics?.total_population ||
+                                            'Total Population'}
+                                    </span>
+                                </div>
+                            </div>
+                            <span className="border-l border-border/60 pl-4 text-right text-xs leading-snug text-muted-foreground">
                                 {t.statistics?.total_population_sub ||
                                     'Official Census'}
                             </span>
                         </div>
 
-                        <div className="space-y-2 rounded-none border border-border bg-card p-6 text-center shadow-none">
-                            <UserCheck className="mx-auto size-6 text-violet-600" />
-                            <span className="block font-mono text-3xl font-extrabold tracking-tight text-foreground tabular-nums">
-                                {(
-                                    statistics.actual_population ?? 4180
-                                ).toLocaleString()}
-                            </span>
-                            <span className="block text-xs font-semibold text-foreground">
-                                {t.statistics?.actual_population ||
-                                    'Actual Population'}
-                            </span>
-                            <span className="block text-[11px] text-muted-foreground">
-                                {t.statistics?.actual_population_sub ||
-                                    'On-ground Recorded'}
+                        <div className="flex items-center justify-between gap-4 rounded-2xl bg-card/95 px-5 py-5 shadow-[0_2px_14px_-3px_rgba(15,23,42,0.07)] backdrop-blur-[2px] dark:bg-card/90 dark:shadow-none dark:ring-1 dark:ring-border/60">
+                            <div className="flex items-center gap-4">
+                                <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-violet-100/90 text-violet-600 dark:bg-violet-950/60 dark:text-violet-400">
+                                    <HomeIcon className="size-5" />
+                                </div>
+                                <div>
+                                    <span className="block text-3xl leading-none font-extrabold tracking-tight text-foreground tabular-nums">
+                                        {(
+                                            statistics.total_households ?? 0
+                                        ).toLocaleString()}
+                                    </span>
+                                    <span className="mt-1.5 block text-xs font-medium text-muted-foreground">
+                                        {t.statistics?.total_households ||
+                                            'No. of Households'}
+                                    </span>
+                                </div>
+                            </div>
+                            <span className="border-l border-border/60 pl-4 text-right text-xs leading-snug text-muted-foreground">
+                                {t.statistics?.total_households_sub ||
+                                    'Registered in System'}
                             </span>
                         </div>
 
-                        <div className="space-y-2 rounded-none border border-border bg-card p-6 text-center shadow-none">
-                            <ShieldCheck className="mx-auto size-6 text-violet-600" />
-                            <span className="block font-mono text-3xl font-extrabold tracking-tight text-foreground tabular-nums">
-                                {(
-                                    statistics.total_officials ?? 34
-                                ).toLocaleString()}
-                            </span>
-                            <span className="block text-xs font-semibold text-foreground">
-                                {t.statistics?.total_officials ||
-                                    'Barangay Personnel'}
-                            </span>
-                            <span className="block text-[11px] text-muted-foreground">
+                        <div className="flex items-center justify-between gap-4 rounded-2xl bg-card/95 px-5 py-5 shadow-[0_2px_14px_-3px_rgba(15,23,42,0.07)] backdrop-blur-[2px] dark:bg-card/90 dark:shadow-none dark:ring-1 dark:ring-border/60">
+                            <div className="flex items-center gap-4">
+                                <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-violet-100/90 text-violet-600 dark:bg-violet-950/60 dark:text-violet-400">
+                                    <ShieldCheck className="size-5" />
+                                </div>
+                                <div>
+                                    <span className="block text-3xl leading-none font-extrabold tracking-tight text-foreground tabular-nums">
+                                        {(
+                                            statistics.total_officials ??
+                                            barangay_profile.counts
+                                                .total_personnel
+                                        ).toLocaleString()}
+                                    </span>
+                                    <span className="mt-1.5 block text-xs font-medium text-muted-foreground">
+                                        {t.statistics?.total_officials ||
+                                            'Barangay Personnel'}
+                                    </span>
+                                </div>
+                            </div>
+                            <span className="border-l border-border/60 pl-4 text-right text-xs leading-snug text-muted-foreground">
                                 {t.statistics?.total_officials_sub ||
-                                    'Active Public Servants'}
+                                    'Public Servants'}
                             </span>
                         </div>
                     </div>
 
-                    {/* Personnel Distribution Registry */}
-                    <div className="mx-auto mt-6 max-w-4xl rounded-none border border-border bg-card p-5 shadow-none sm:p-6">
-                        <div className="flex flex-col gap-1 border-b border-border pb-3 sm:flex-row sm:items-center sm:justify-between">
+                    {/* 2. Horizontal Personnel Summary Row (Officials, SK Officials, Active Workers) */}
+                    <div className="mt-4 flex flex-col gap-5 rounded-2xl bg-card px-6 py-5 shadow-[0_2px_14px_-3px_rgba(15,23,42,0.07)] lg:flex-row lg:items-center lg:justify-between dark:shadow-none dark:ring-1 dark:ring-border/60">
+                        <div className="flex items-center gap-4">
+                            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-violet-100/80 text-violet-600 dark:bg-violet-950/60 dark:text-violet-400">
+                                <Users className="size-5" />
+                            </div>
                             <div>
-                                <h3 className="text-xs font-bold tracking-wider text-foreground uppercase">
+                                <h3 className="text-base font-bold text-foreground">
                                     {t.statistics?.breakdown_title ||
-                                        'Barangay Personnel Breakdown'}
+                                        'Barangay Personnel'}
                                 </h3>
-                                <p className="text-[11px] text-muted-foreground">
+                                <p className="mt-0.5 text-xs text-muted-foreground">
                                     {t.statistics?.breakdown_subtitle ||
-                                        'Dedicated public servants serving Barangay Lallana'}
+                                        'Dedicated officials and appointed barangay workers serving Barangay Lallana.'}
                                 </p>
                             </div>
-                            <span className="w-fit rounded-none border border-violet-200 bg-violet-50 px-2.5 py-1 font-mono text-xs font-bold text-violet-700 dark:border-violet-900/60 dark:bg-violet-950/40 dark:text-violet-300">
-                                Total: {statistics.total_officials ?? 34}{' '}
+                        </div>
+
+                        <div className="grid grid-cols-3 divide-x divide-border/60 border-t border-border/50 pt-4 text-center lg:w-[420px] lg:shrink-0 lg:border-t-0 lg:border-l lg:pt-0">
+                            <div className="px-3 sm:px-5">
+                                <span className="block text-2xl font-extrabold text-foreground tabular-nums">
+                                    {barangay_profile.counts.barangay_officials}
+                                </span>
+                                <span className="mt-0.5 block text-xs font-medium text-muted-foreground">
+                                    {t.statistics?.personnel_officials ||
+                                        'Barangay Officials'}
+                                </span>
+                            </div>
+
+                            <div className="px-3 sm:px-5">
+                                <span className="block text-2xl font-extrabold text-foreground tabular-nums">
+                                    {barangay_profile.counts.sk_officials}
+                                </span>
+                                <span className="mt-0.5 block text-xs font-medium text-muted-foreground">
+                                    {t.statistics?.personnel_sk ||
+                                        'SK Officials'}
+                                </span>
+                            </div>
+
+                            <div className="px-3 sm:px-5">
+                                <span className="block text-2xl font-extrabold text-violet-600 tabular-nums dark:text-violet-400">
+                                    {barangay_profile.counts.appointed_workers}
+                                </span>
+                                <span className="mt-0.5 block text-xs font-medium text-muted-foreground">
+                                    {t.statistics?.personnel_workers ||
+                                        'Active Workers'}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* 3. Active Appointed Barangay Officials & Workers — Compact Distribution List */}
+                    <div className="mt-4 rounded-2xl bg-card px-6 py-6 shadow-[0_2px_14px_-3px_rgba(15,23,42,0.07)] dark:shadow-none dark:ring-1 dark:ring-border/60">
+                        <div className="flex flex-col gap-3 border-b border-border/50 pb-4 sm:flex-row sm:items-center sm:justify-between">
+                            <div>
+                                <h3 className="text-base font-bold text-foreground">
+                                    {t.statistics?.active_workers_heading ||
+                                        'Active Appointed Barangay Officials & Workers'}
+                                </h3>
+                                <p className="mt-0.5 text-xs text-muted-foreground">
+                                    {t.statistics?.active_workers_subtitle ||
+                                        'Position distribution across the barangay workforce.'}
+                                </p>
+                            </div>
+                            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-violet-100/80 px-3.5 py-1.5 text-xs font-semibold text-violet-700 tabular-nums dark:bg-violet-950/60 dark:text-violet-300">
+                                <Users className="size-3.5" />
+                                Total:{' '}
+                                {barangay_profile.counts.appointed_workers}{' '}
                                 Personnel
                             </span>
                         </div>
 
-                        <div className="mt-4 grid grid-cols-2 gap-3 text-center sm:grid-cols-5">
-                            <div className="space-y-1 rounded-none border border-border/70 bg-background/50 p-3">
-                                <span className="block font-mono text-2xl font-extrabold text-foreground tabular-nums">
-                                    {statistics.personnel_breakdown
-                                        ?.officials ?? 8}
-                                </span>
-                                <span className="block text-xs font-semibold text-foreground">
-                                    {t.statistics?.personnel_officials ||
-                                        'Barangay Officials'}
-                                </span>
-                                <span className="block text-[10px] text-muted-foreground">
-                                    {t.statistics?.personnel_officials_sub ||
-                                        'Sangguniang Barangay'}
-                                </span>
-                            </div>
+                        <ul className="divide-y divide-border/40">
+                            {[...barangay_profile.appointed_workers]
+                                .sort((a, b) => b.count - a.count)
+                                .map((worker) => {
+                                    const WorkerIcon =
+                                        workerRoleIconMap[worker.key] || Users;
+                                    const totalWorkers =
+                                        barangay_profile.counts
+                                            .appointed_workers || 1;
+                                    const sharePercent =
+                                        (worker.count / totalWorkers) * 100;
 
-                            <div className="space-y-1 rounded-none border border-border/70 bg-background/50 p-3">
-                                <span className="block font-mono text-2xl font-extrabold text-foreground tabular-nums">
-                                    {statistics.personnel_breakdown?.sk ?? 8}
-                                </span>
-                                <span className="block text-xs font-semibold text-foreground">
-                                    {t.statistics?.personnel_sk ||
-                                        'SK Officials'}
-                                </span>
-                                <span className="block text-[10px] text-muted-foreground">
-                                    {t.statistics?.personnel_sk_sub ||
-                                        'Sangguniang Kabataan'}
-                                </span>
-                            </div>
+                                    return (
+                                        <li
+                                            key={worker.key}
+                                            className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-3.5 md:grid-cols-[240px_200px_1fr_52px]"
+                                        >
+                                            {/* Position with icon */}
+                                            <div className="flex items-center gap-3">
+                                                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-violet-100/75 text-violet-600 dark:bg-violet-950/50 dark:text-violet-400">
+                                                    <WorkerIcon className="size-4" />
+                                                </span>
+                                                <div className="min-w-0">
+                                                    <span className="block truncate text-sm font-semibold text-foreground">
+                                                        {worker.label}
+                                                    </span>
+                                                    <span className="block truncate text-xs text-muted-foreground md:hidden">
+                                                        {worker.description}
+                                                    </span>
+                                                </div>
+                                            </div>
 
-                            <div className="space-y-1 rounded-none border border-border/70 bg-background/50 p-3">
-                                <span className="block font-mono text-2xl font-extrabold text-foreground tabular-nums">
-                                    {statistics.personnel_breakdown?.office ??
-                                        5}
-                                </span>
-                                <span className="block text-xs font-semibold text-foreground">
-                                    {t.statistics?.personnel_office ||
-                                        'Office Staff'}
-                                </span>
-                                <span className="block text-[10px] text-muted-foreground">
-                                    {t.statistics?.personnel_office_sub ||
-                                        'Administrative & Desk'}
-                                </span>
-                            </div>
+                                            {/* Function (desktop aligned column) */}
+                                            <span className="hidden truncate border-l border-border/50 pl-4 text-xs text-muted-foreground md:block">
+                                                {worker.description}
+                                            </span>
 
-                            <div className="space-y-1 rounded-none border border-border/70 bg-background/50 p-3">
-                                <span className="block font-mono text-2xl font-extrabold text-foreground tabular-nums">
-                                    {statistics.personnel_breakdown?.tanod ?? 8}
-                                </span>
-                                <span className="block text-xs font-semibold text-foreground">
-                                    {t.statistics?.personnel_tanod ||
-                                        'Barangay Tanod'}
-                                </span>
-                                <span className="block text-[10px] text-muted-foreground">
-                                    {t.statistics?.personnel_tanod_sub ||
-                                        'Peace & Order'}
-                                </span>
-                            </div>
+                                            {/* Distribution progress bar */}
+                                            <div className="col-span-2 flex items-center md:col-span-1">
+                                                <div
+                                                    role="progressbar"
+                                                    aria-label={`${worker.label} share of active workers`}
+                                                    aria-valuenow={worker.count}
+                                                    aria-valuemin={0}
+                                                    aria-valuemax={totalWorkers}
+                                                    className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-muted"
+                                                >
+                                                    <div
+                                                        className="h-full rounded-full bg-violet-600 transition-all duration-500 dark:bg-violet-500"
+                                                        style={{
+                                                            width: `${Math.min(100, sharePercent)}%`,
+                                                            minWidth:
+                                                                worker.count > 0
+                                                                    ? '8px'
+                                                                    : '0px',
+                                                        }}
+                                                    />
+                                                </div>
+                                            </div>
 
-                            <div className="col-span-2 space-y-1 rounded-none border border-border/70 bg-background/50 p-3 sm:col-span-1">
-                                <span className="block font-mono text-2xl font-extrabold text-foreground tabular-nums">
-                                    {statistics.personnel_breakdown?.utility ??
-                                        5}
-                                </span>
-                                <span className="block text-xs font-semibold text-foreground">
-                                    {t.statistics?.personnel_utility ||
-                                        'Utility Personnel'}
-                                </span>
-                                <span className="block text-[10px] text-muted-foreground">
-                                    {t.statistics?.personnel_utility_sub ||
-                                        'Maintenance & Facilities'}
-                                </span>
-                            </div>
-                        </div>
+                                            {/* Right-aligned count */}
+                                            <span className="col-start-2 row-start-1 text-right text-sm font-bold text-foreground tabular-nums md:col-start-4">
+                                                {worker.count}
+                                            </span>
+                                        </li>
+                                    );
+                                })}
+                        </ul>
                     </div>
 
                     <p className="mx-auto mt-8 max-w-xl text-center text-xs text-muted-foreground">
@@ -2417,26 +2562,29 @@ export default function Welcome({
                             Martires City, Cavite. All rights reserved.
                         </p>
                         <div className="flex items-center gap-4">
-                            <a
-                                href="#"
-                                className="transition-colors hover:text-white"
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setTermsInitialSection(
+                                        'data-privacy-and-protection',
+                                    );
+                                    setTermsModalOpen(true);
+                                }}
+                                className="cursor-pointer transition-colors hover:text-white"
                             >
                                 Privacy Policy
-                            </a>
+                            </button>
                             <span>•</span>
-                            <a
-                                href="#"
-                                className="transition-colors hover:text-white"
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setTermsInitialSection(null);
+                                    setTermsModalOpen(true);
+                                }}
+                                className="cursor-pointer transition-colors hover:text-white"
                             >
-                                Terms of Service
-                            </a>
-                            <span>•</span>
-                            <a
-                                href="#"
-                                className="transition-colors hover:text-white"
-                            >
-                                Accessibility
-                            </a>
+                                Terms and Conditions
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -2499,6 +2647,14 @@ export default function Welcome({
                     </div>
                 </DialogContent>
             </Dialog>
+
+            {/* Terms and Conditions & Privacy Policy Modal */}
+            <TermsAndPrivacyModal
+                open={termsModalOpen}
+                onOpenChange={setTermsModalOpen}
+                readOnly
+                initialSectionId={termsInitialSection}
+            />
         </div>
     );
 }

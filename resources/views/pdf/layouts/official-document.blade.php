@@ -243,45 +243,31 @@
 
                 <div class="officials-title" style="font-size: 8pt; margin-top: 6px;">Sangguniang Barangay</div>
 
-                <div class="councilor-list">
-                    <div class="official-name" style="font-size: 8pt;">Hon. Edrian C. Leachon</div>
-                    <div class="official-role">Committee &amp; Commission (I Kagawad)</div>
-                </div>
-
-                <div class="councilor-list">
-                    <div class="official-name" style="font-size: 8pt;">Hon. Sammy C. Leachon</div>
-                    <div class="official-role">Committee &amp; Peace (II Kagawad)</div>
-                </div>
-
-                <div class="councilor-list">
-                    <div class="official-name" style="font-size: 8pt;">Hon. Edgar M. Martinez</div>
-                    <div class="official-role">Women &amp; Family (III Kagawad)</div>
-                </div>
-
-                <div class="councilor-list">
-                    <div class="official-name" style="font-size: 8pt;">Hon. Teresita M. Siapco</div>
-                    <div class="official-role">Health (IV Kagawad)</div>
-                </div>
-
-                <div class="councilor-list">
-                    <div class="official-name" style="font-size: 8pt;">Hon. Celedonio B. Leachon</div>
-                    <div class="official-role">Pagawain (V Kagawad)</div>
-                </div>
-
-                <div class="councilor-list">
-                    <div class="official-name" style="font-size: 8pt;">Hon. Francis Dennis A. Camerino</div>
-                    <div class="official-role">Environment &amp; Disaster (VI Kagawad)</div>
-                </div>
-
-                <div class="councilor-list">
-                    <div class="official-name" style="font-size: 8pt;">Hon. Larry V. Adelante</div>
-                    <div class="official-role">Waste &amp; Means (VII Kagawad)</div>
-                </div>
+                @foreach($officials['kagawad_items'] ?? [] as $kagawad)
+                    <div class="councilor-list">
+                        <div class="official-name" style="font-size: 8pt;">{{ $kagawad['name'] }}</div>
+                        <div class="official-role">{{ $kagawad['role'] }}</div>
+                    </div>
+                @endforeach
 
                 <div class="official-group" style="margin-top: 8px;">
-                    <div class="official-name">{{ $officials['sk_chairperson'] ?? 'Hon. Larah Draize E. Amparo' }}</div>
-                    <div class="official-role">Sanggunian Kabataan (SK)</div>
+                    <div class="official-name">{{ $officials['sk_chairperson_name'] ?? ($officials['sk_chairperson'] ?? 'Hon. Larah Draize E. Amparo') }}</div>
+                    <div class="official-role">SK Chairperson</div>
                 </div>
+
+                @if(!empty($officials['secretary']))
+                    <div class="official-group" style="margin-top: 6px;">
+                        <div class="official-name" style="font-size: 8pt;">{{ $officials['secretary'] }}</div>
+                        <div class="official-role">Barangay Secretary</div>
+                    </div>
+                @endif
+
+                @if(!empty($officials['treasurer']))
+                    <div class="official-group" style="margin-top: 6px;">
+                        <div class="official-name" style="font-size: 8pt;">{{ $officials['treasurer'] }}</div>
+                        <div class="official-role">Barangay Treasurer</div>
+                    </div>
+                @endif
 
                 <div style="text-align: center; margin-top: 15px;">
                     <div class="dry-seal-notice">

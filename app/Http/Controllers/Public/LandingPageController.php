@@ -7,34 +7,34 @@ use App\Models\Announcement;
 use App\Models\DocumentType;
 use App\Models\Household;
 use App\Models\User;
+use App\Services\System\BarangayProfileDataService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class LandingPageController extends Controller
 {
-    public function __invoke(Request $request): Response
+    public function __invoke(Request $request, BarangayProfileDataService $barangayProfileData): Response
     {
         $locale = app()->getLocale();
+        $barangayProfile = $barangayProfileData->getLandingData();
 
         // 1. Dynamic Aggregate Statistics
         $totalResidents = User::where('status', 'active')->count();
-        $totalHouseholds = Household::where('status', 'verified')->count();
-        $totalOfficials = User::whereHas('role', fn ($q) => $q->whereIn('slug', ['admin', 'sub_admin']))->count();
+        $totalHouseholds = Household::count();
 
-        // Official community statistics with fallback baseline counters
+        // Official community statistics combining barangay-profile.json and live database records
+        $demographics = $barangayProfile['demographics'];
         $statistics = [
-            'total_population' => 5253,
-            'actual_population' => max($totalResidents, 4180),
-            'total_residents' => max($totalResidents, 4180),
-            'total_households' => max($totalHouseholds, 310),
-            'total_officials' => max($totalOfficials, 34),
+            'total_population' => $demographics['total_population'],
+            'total_residents' => $totalResidents,
+            'total_households' => $totalHouseholds,
+            'total_officials' => $barangayProfile['counts']['total_personnel'],
             'personnel_breakdown' => [
-                'officials' => 8,
-                'sk' => 8,
-                'office' => 5,
-                'tanod' => 8,
-                'utility' => 5,
+                'barangay_officials' => $barangayProfile['counts']['barangay_officials'],
+                'sk_officials' => $barangayProfile['counts']['sk_officials'],
+                'appointed_workers' => $barangayProfile['counts']['appointed_workers'],
+                'total_personnel' => $barangayProfile['counts']['total_personnel'],
             ],
         ];
 
@@ -90,6 +90,7 @@ class LandingPageController extends Controller
             't' => is_array($t) ? $t : trans('landing', [], 'en'),
             'locale' => $locale,
             'statistics' => $statistics,
+            'barangay_profile' => $barangayProfile,
             'services' => $services,
             'announcements' => $announcements,
             'announcement_counts' => $announcementCounts,

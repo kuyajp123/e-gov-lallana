@@ -1,8 +1,23 @@
 <?php
 
+use App\Models\Household;
+use App\Models\User;
+use App\Services\System\BarangayProfileDataService;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('landing page loads successfully with Inertia props', function () {
+    $head = User::factory()->create();
+    Household::create([
+        'household_code' => 'HH-2026-0101',
+        'family_head_id' => $head->id,
+        'address' => '123 Mabini St',
+        'purok_sitio' => 'Purok 1',
+        'status' => 'verified',
+    ]);
+
+    $expectedProfile = app(BarangayProfileDataService::class)->getLandingData();
+    $expectedHouseholds = Household::count();
+
     $response = $this->get(route('home'));
 
     $response->assertOk();
@@ -11,6 +26,22 @@ test('landing page loads successfully with Inertia props', function () {
         ->has('t')
         ->has('locale')
         ->has('statistics')
+        ->has('barangay_profile', fn (Assert $profile) => $profile
+            ->where('term', $expectedProfile['term'])
+            ->where('demographics.total_population', $expectedProfile['demographics']['total_population'])
+            ->where('punong_barangay.name', 'Cecilia M. Decillo')
+            ->has('barangay_officials', 9)
+            ->has('sk_officials', 10)
+            ->has('appointed_workers', 8)
+            ->where('counts.barangay_officials', 10)
+            ->where('counts.sk_officials', 10)
+            ->where('counts.appointed_workers', 79)
+            ->where('counts.total_personnel', 99)
+        )
+        ->where('statistics.total_population', $expectedProfile['demographics']['total_population'])
+        ->where('statistics.total_households', $expectedHouseholds)
+        ->missing('statistics.actual_population')
+        ->where('statistics.total_officials', 99)
         ->has('services')
         ->has('announcements')
     );
